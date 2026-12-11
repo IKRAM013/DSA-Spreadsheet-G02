@@ -38,3 +38,10 @@ Position Cell::getPosition() const
 {
     return position;
 }
+bool Cell::isFormula() const
+{
+    if (rawData.empty())
+        return false;
+
+    return rawData[0] == '=';
+}

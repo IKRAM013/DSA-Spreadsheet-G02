@@ -17,5 +17,7 @@ public:
 
     void setCell(int row, int col, const std::string& data);
 
-    Cell getCell(int row, int col);
+    Cell& getCell(int row, int col);
+
+    std::string getCellData(int row, int col);
 };
