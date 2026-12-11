@@ -1,12 +1,14 @@
 #include <iostream>
 #include <string>
 #include "Spreadsheet.h"
+#include "CellAddress.h"
 
 using namespace std;
 
 int main()
 {
     Spreadsheet sheet;
+    CellAddress address;
 
     int choice;
 
@@ -28,86 +30,63 @@ int main()
         cout << "Enter choice: ";
         cin >> choice;
 
-
         switch (choice)
         {
         case 1:
+        {
             sheet.display();
             break;
-
+        }
 
         case 2:
         {
-            int row;
-            char column;
+            string cellAddress;
             string value;
 
+            cout << "\nEnter Cell Address (Example A1): ";
+            cin >> cellAddress;
 
-            cout << "Enter Row (1-10): ";
-            cin >> row;
-
-
-            cout << "Enter Column (A-J): ";
-            cin >> column;
-
+            if (!address.parse(cellAddress))
+            {
+                cout << "Invalid Cell Address!\n";
+                break;
+            }
 
             cout << "Enter Value: ";
             cin >> value;
 
+            sheet.setCell(address.getRow(), address.getColumn(), value);
 
-            row = row - 1;
-            column = toupper(column);
-
-            int col = column - 'A';
-
-
-            if (row >= 0 && row < 10 && col >= 0 && col < 10)
-            {
-                sheet.setCell(row, col, value);
-
-                cout << "Cell Updated Successfully!\n";
-            }
-            else
-            {
-                cout << "Invalid Cell Position!\n";
-            }
+            cout << "\nCell Updated Successfully!\n";
 
             break;
         }
-
 
         case 3:
-            cout << "Save feature coming soon...\n";
+            cout << "\nSave feature coming soon...\n";
             break;
-
 
         case 4:
-            cout << "Load feature coming soon...\n";
+            cout << "\nLoad feature coming soon...\n";
             break;
-
 
         case 5:
-            cout << "Undo feature coming soon...\n";
+            cout << "\nUndo feature coming soon...\n";
             break;
-
 
         case 6:
-            cout << "Redo feature coming soon...\n";
+            cout << "\nRedo feature coming soon...\n";
             break;
-
 
         case 7:
-            cout << "Exiting Spreadsheet...\n";
+            cout << "\nExiting Spreadsheet...\n";
             break;
 
-
         default:
-            cout << "Invalid choice!\n";
+            cout << "\nInvalid Choice!\n";
         }
 
-
     } while (choice != 7);
-
 
     return 0;
 }

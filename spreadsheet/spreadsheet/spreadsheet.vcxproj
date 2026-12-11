@@ -124,12 +124,16 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="cell.cpp" />
+    <ClCompile Include="CellAddress.cpp" />
+    <ClCompile Include="FormulaEngine.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="position.cpp" />
     <ClCompile Include="Spreadsheet.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Cell.h" />
+    <ClInclude Include="CellAddress.h" />
+    <ClInclude Include="FormulaEngine.h" />
     <ClInclude Include="position.h" />
     <ClInclude Include="Spreadsheet.h" />
   </ItemGroup>
